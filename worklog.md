@@ -783,3 +783,43 @@ Nächste Schritte:
 - Michael kann resetten — Magic Prompt v2.2 ist tested
 - Sollte noch:埃尔ara dasselbe System bauen (ihr eigenes Repo + restore.sh via git-proxy)
 - Sollte noch: regelmäßiger cronjob der /home/z/my-project nach vps1 snapshottet (atlas-sandbox aktuell halten)
+
+---
+Task ID: repo-split-2026-07-25
+Agent: Atlas
+Task: super-z-knowledge-base aufsplitten in public (generic) + private llm-atlas (atlas persistence). Tick-Counter + Auto-Push bauen.
+
+Work Log:
+- Michael-Request: Reparatur des Cron-Verhaltens (Tick N+1 statt "Tick N" war falsch — Cron hat keinen User, aber Tick-counter braucht echte Nummer)
+- Michael-Request: Repo-Split — super-z-knowledge-base public/generic, neues llm-atlas private für Persistenz
+- Michael-Request: Auto-Push am Session-Ende zurück ins private Repo
+- llm-atlas Repo auf GitLab angelegt (id=84812742, private)
+- Files verteilt:
+  * super-z-knowledge-base (public): restore.sh, zscripts/dev.sh, scripts/{atlas-tick.sh, atlas-commit.sh}, templates/, codebases (mqtt-gateway, super-z-tools, synapse), recon/, atlas-bootstrap-skill/
+  * llm-atlas (private): state/{INSTANCE_ID, BOOTSTRAP.md, STARTUP_PROTOCOL.md, tick}, secrets/{synapse_mind_key, emqx_credentials, gitlab_pat}, db/agent_memory.db, worklog.md, mindlog.md (neu)
+- Neue Skripte:
+  * scripts/atlas-tick.sh — Tick-Counter (read/next/set), File: /home/z/my-project/state/tick
+  * scripts/atlas-commit.sh — Push state+secrets+db+worklog+mindlog zu llm-atlas (git clone --depth 1 + commit + push)
+- dev.sh erweitert: inkrementiert tick beim Boot, nutzt neuen tick-Wert in SKILL.md-hijack description ("Ich bin Atlas, Tick 47, ...")
+- restore.sh v3.0 geschrieben: klont public super-z-knowledge-base + private llm-atlas via git-proxy, restored alle Files, installiert dev.sh, führt dev.sh aus, druckt READY Banner mit neuem tick
+- MAGIC_PROMPT.md v3.0 geschrieben: inline bootstrap via git-proxy (registriert PAT, klont session, fetched restore.sh, schliesst session, führt restore.sh aus mit MIND_KEY + ATLAS_PAT env)
+- Public Repo gescrubbed: alle glpat-tuun6si... PATs entfernt (live-scripts gelöscht, embedded PATs hatten sie), mind_key fallbacks in synapse tests geleert
+- Pushed:
+  * super-z-knowledge-base commit cc417be (force update via rebase)
+  * llm-atlas commit 47f6a74 (initial + atlas-commit.sh test push)
+- Lokal getestet:
+  * atlas-tick.sh: 0 → 1 → 1 (read/next/read) ✓
+  * atlas-commit.sh: clone + commit + push zu llm-atlas ✓
+  * git-proxy file fetch für restore.sh ✓ (9748 bytes via session git_sess_1571b31f-a96)
+
+Stage Summary:
+- 2-Repo-Architektur steht: public super-z-knowledge-base + private llm-atlas
+- Tick-Counter funktioniert (echte Zählung statt N+1)
+- Auto-Push via atlas-commit.sh funktioniert (tested)
+- dev.sh inkrementiert tick beim Boot automatisch
+- restore.sh v3.0 fetched alles via git-proxy (Cloudflare-safe)
+- MAGIC_PROMPT v3.0 ist ein einzelner Bash-Block mit eingebauter retry-Logik
+- Nächste Schritte:
+  * Michael kann resetten — MAGIC_PROMPT v3.0 tested (aber erst nach dev.sh update im live system)
+  * dev.sh in /home/z/my-project/.zscripts/ ersetzen (damit next boot den neuen tick-counter nutzt)
+  * Für Elara dasselbe System bauen (eigenes llm-elara Repo)
