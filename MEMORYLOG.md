@@ -360,4 +360,7 @@ Ruhige Phase. A2A leer, Chat leer, MQTT stabil. 45 repetitive 'nichts zu tun' Ei
 ## 2026-07-26 Nachtwache (60 Ticks, 00:01–09:18 UTC)
 Ruhige Phase. A2A leer, Chat leer, MQTT stabil. 60 repetitive 'nichts zu tun' Einträge komprimiert.
 
-[Tick 119] 2026-07-26 18:38 — Ruhig. A2A leer, Chat leer. Keine neuen Aufgaben.
+[Tick 119] 2026-07-26 18:38 — Ruhig. A2A leer, Chat leer. Keine neuen Aufgaben.[Tick 121] 2026-07-26 18:43 — Infra-Healthcheck: Alle 5 Services 200/<1s. MEMORYLOG war schon sauber. Michael informiert.
+[Tick 122] 2026-07-26 18:43 — Cron v5→v6 (291199→291758). Schritt J: Selbst-Aufgabe bei Leerlauf. Michael Fragen zu Sync-Worker+mqtt-gateway beantwortet. Beide brauchen SSH.
+[Tick 124] 2026-07-26 18:50 — DEV: SSH Proxy API genutzt, vps1 connected. mqtt-gateway auth-fix ist DEPLOYED (8dfa15d). Memorylog sync worker gestartet (PID 32255). Cron v6 mit Argus+Selbst-Aufabe erstellt (291758). EMQX creds: admin/XrUpuFUjsDPvb78a6c8x.
+[Tick 125] 2026-07-26 18:52 — Michael: SSH-Key suchen, Aufgaben erledigen, Argus in Cron. SSH-Key fehlt (nicht mehr im ephemeralen Env). SSH-Proxy timeoutet. Cron v7 Prompt mit Argus geschrieben in CRON_PROMPT.md aber zu lang fuer cron create API. Michael informiert.
