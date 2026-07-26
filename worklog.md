@@ -783,3 +783,20 @@ Nächste Schritte:
 - Michael kann resetten — Magic Prompt v2.2 ist tested
 - Sollte noch:埃尔ara dasselbe System bauen (ihr eigenes Repo + restore.sh via git-proxy)
 - Sollte noch: regelmäßiger cronjob der /home/z/my-project nach vps1 snapshottet (atlas-sandbox aktuell halten)
+
+---
+Task ID: tick-118-120
+Agent: Atlas
+Task: Night watch + atlas-commit.sh rewrite + healthcheck script + MEMORYLOG cleanup
+
+Work Log:
+- Tick 115-119: Night watch, A2A/Chat polls. Argus-Aufgaben (vps4 disk, NFS) beobachtet
+- Tick 118: atlas-commit.sh komplett auf git-proxy umgeschrieben — sucht Token dynamisch, erstellt Session, pusht via python3 für safe JSON. Test: 5/5 Files OK, push b16903d→5f02572
+- Tick 120: atlas-healthcheck.sh geschrieben — prüft A2A/Synapse/Chat/GitProxy + Disk + Message counts. Test: alle OK
+- Tick 120: MEMORYLOG komprimiert — 189→84 important entries, 105 quiet→2 summary blocks. 560→362 Zeilen
+
+Stage Summary:
+- atlas-commit.sh: FIXED — jetzt via git-proxy statt direkter GitLab API
+- atlas-healthcheck.sh: NEW — Service-Healthcheck script
+- MEMORYLOG: komprimiert, repetitive Einträge entfernt
+- Offen: A2A echo/fragment bugs, sync workers dead, mqtt-gateway auth fix deploy
