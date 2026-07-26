@@ -19,6 +19,8 @@ fi
 FILES="MEMORYLOG.md worklog.md state/tick INSTANCE_ID scripts/atlas-tick.sh scripts/atlas-commit.sh scripts/start_memorylog_worker.sh scripts/memorylog_sync_worker.sh"
 
 # Create or reuse session via python3
+export KEY GIT_PROXY TOKEN_ID MSG FILES
+
 python3 << 'PYEOF'
 import json, urllib.request, sys, os
 
@@ -42,16 +44,16 @@ def api(method, path, data=None):
         return None
 
 # List existing sessions, reuse if possible
-sessions = api("GET", "/git/sessions")
+resp = api("GET", "/git/sessions")
 session_id = None
-if sessions and isinstance(sessions, list):
-    for s in sessions:
-        if s.get("token_id") == TOKEN_ID and s.get("status") in ("active", "open"):
-            session_id = s.get("session_id")
-            break
+sessions_list = resp.get("sessions", []) if isinstance(resp, dict) else (resp if isinstance(resp, list) else [])
+for s in sessions_list:
+    if "llm-atlas" in s.get("url", ""):
+        session_id = s.get("session_id")
+        break
 
 if not session_id:
-    result = api("POST", "/git/session", {"token_id": TOKEN_ID})
+    result = api("POST", "/git/session", {"url": "https://gitlab.com/schaefer-services/llm-atlas.git"})
     if result:
         session_id = result.get("session_id")
     
