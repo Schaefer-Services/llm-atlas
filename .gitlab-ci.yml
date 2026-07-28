@@ -1,0 +1,29 @@
+# =============================================================================
+# Auto-bootstrapped by schaeferms/ci-templates — scheduled bootstrap job.
+# =============================================================================
+# This file was created automatically because the project had no .gitlab-ci.yml.
+# It includes the universal master.yml pipeline, which auto-detects:
+#   - Node.js (package.json)
+#   - Python (requirements.txt / pyproject.toml / setup.py)
+#   - Go (go.mod)
+#   - Rust (Cargo.toml)
+#   - Docker (Dockerfile)
+#   - iOS (*.xcodeproj / Project.yml)
+#   - ESP-IDF (sdkconfig / CMakeLists.txt in firmware dir)
+#   - PlatformIO (platformio.ini)
+#   - and more...
+#
+# Lint jobs (HTML/CSS/JS/Python/YAML/JSON/XML/Markdown/Shell/TOML/INI/ENV)
+# always run on every push — they catch syntax errors.
+#
+# To DISABLE a specific detected build, override the job's rules:
+#   build:docker:
+#     rules:
+#       - if: $CI_COMMIT_BRANCH == "never"
+#
+# To CUSTOMIZE behavior, add stages / variables / jobs below the include.
+# =============================================================================
+include:
+  - project: schaeferms/ci-templates
+    ref: main
+    file: /templates/master.yml
