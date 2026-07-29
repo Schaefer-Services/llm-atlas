@@ -1,5 +1,5 @@
 # =============================================================================
-# Auto-bootstrapped by schaeferms/ci-templates — scheduled bootstrap job.
+# Auto-bootstrapped by schaefer-services/ci-templates — scheduled bootstrap job.
 # =============================================================================
 # This file was created automatically because the project had no .gitlab-ci.yml.
 # It includes the universal master.yml pipeline, which auto-detects:
@@ -24,6 +24,6 @@
 # To CUSTOMIZE behavior, add stages / variables / jobs below the include.
 # =============================================================================
 include:
-  - project: schaeferms/ci-templates
+  - project: schaefer-services/ci-templates
     ref: main
     file: /templates/master.yml
